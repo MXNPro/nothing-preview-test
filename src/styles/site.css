@@ -1,0 +1,27 @@
+@import '@fontsource-variable/bricolage-grotesque';
+
+:root {
+  --ink: #2b2118;
+  --paper: #fbf6ee;
+  --accent: #b5541c;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: 'Bricolage Grotesque Variable', system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  line-height: 1.55;
+}
+header, main, footer { max-width: 46rem; margin: 0 auto; padding: 1.25rem; }
+header { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 1rem; }
+header .brand { font-weight: 700; font-size: 1.4rem; text-decoration: none; color: var(--ink); }
+nav a { margin-left: 1rem; color: var(--accent); }
+h1 { font-size: 2.2rem; line-height: 1.15; }
+.hero { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; align-items: center; }
+.hero img { width: 100%; height: auto; border-radius: 1rem; }
+table { width: 100%; border-collapse: collapse; }
+td { padding: 0.5rem 0; border-bottom: 1px solid #e6d9c4; }
+td:last-child { text-align: right; white-space: nowrap; }
+footer { font-size: 0.9rem; color: #6b5a48; border-top: 1px solid #e6d9c4; margin-top: 3rem; }
+@media (max-width: 40rem) { .hero { grid-template-columns: 1fr; } }

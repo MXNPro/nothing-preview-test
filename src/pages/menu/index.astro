@@ -1,0 +1,18 @@
+---
+import Base from '../../layouts/Base.astro';
+
+const items = [
+  ['Baguette de tradition', '1,30 €'],
+  ['Pain de campagne au levain (500 g)', '4,20 €'],
+  ['Tourte de seigle (1 kg)', '7,80 €'],
+  ['Croissant pur beurre', '1,40 €'],
+  ['Flan pâtissier, la part', '3,10 €'],
+];
+---
+<Base title="La carte">
+  <h1>La carte</h1>
+  <table>
+    {items.map(([name, price]) => <tr><td>{name}</td><td>{price}</td></tr>)}
+  </table>
+  <p><a href="../contact/">Une commande ? Contactez-nous</a> (lien relatif) · <a href="../">Retour à l'accueil</a></p>
+</Base>

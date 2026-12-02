@@ -1,0 +1,14 @@
+---
+import Base from '../../layouts/Base.astro';
+---
+<Base title="Contact">
+  <h1>Contact</h1>
+  <p>Téléphone : 02 40 00 00 00</p>
+  <p>Pour une commande de plus de dix pains, prévenez-nous deux jours avant.</p>
+  <p><a href="../menu/">Voir la carte</a> · <a href="/nous-ecrire">Lien redirigé vers cette page</a> · <a href="/ailleurs">Lien redirigé vers un autre site</a></p>
+  <p id="where"></p>
+  <script>
+    // Shows which address the page believes it is on.
+    document.getElementById('where')!.textContent = `Page vue depuis ${location.origin}`;
+  </script>
+</Base>

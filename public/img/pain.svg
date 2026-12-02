@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" role="img" aria-label="Un pain de campagne">
+  <rect width="320" height="200" rx="16" fill="#f6ead7"/>
+  <ellipse cx="160" cy="112" rx="118" ry="62" fill="#c98a45"/>
+  <ellipse cx="160" cy="104" rx="110" ry="54" fill="#dba25a"/>
+  <path d="M95 92l22 34M135 80l22 40M178 80l22 40M220 92l20 30" stroke="#8a5a26" stroke-width="7" stroke-linecap="round"/>
+</svg>
