@@ -39,5 +39,31 @@ const deployUrl = process.env.DEPLOY_PRIME_URL ?? productionUrl;
       </p>
       <p>Construit le {new Date().toISOString()}</p>
     </footer>
+    <script is:inline>
+      // NothingCMS: lets the editor's page know which page is shown when the site sits in its
+      // iframe. Does nothing for a normal visitor, and never calls any server.
+      (() => {
+        if (window.parent === window) return;
+        const PARENTS = ['http://localhost:4200'];
+        const post = (message) => PARENTS.forEach((origin) => window.parent.postMessage({ source: 'nothingcms', ...message }, origin));
+        const page = () => post({ type: 'page', path: location.pathname + location.search, title: document.title });
+        page();
+        addEventListener('pageshow', page);
+        let timer;
+        document.addEventListener('selectionchange', () => {
+          clearTimeout(timer);
+          timer = setTimeout(() => {
+            const selection = document.getSelection();
+            const text = String(selection ?? '');
+            const box = text && selection.rangeCount ? selection.getRangeAt(0).getBoundingClientRect() : null;
+            post({ type: 'selection', text, rect: box && { x: box.x, y: box.y, width: box.width, height: box.height } });
+          }, 150);
+        });
+        addEventListener('message', (event) => {
+          if (!PARENTS.includes(event.origin) || event.data?.source !== 'nothingcms') return;
+          if (event.data.type === 'reload') location.reload();
+        });
+      })();
+    </script>
   </body>
 </html>
