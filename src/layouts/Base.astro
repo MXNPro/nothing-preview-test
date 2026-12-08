@@ -39,7 +39,7 @@ const deployUrl = process.env.DEPLOY_PRIME_URL ?? productionUrl;
       </p>
       <p>Construit le {new Date().toISOString()}</p>
     </footer>
-<script>
+<script is:inline>
   // NothingCMS : dit à la page d'édition quelle page est affichée. Inactif pour vos visiteurs.
   (() => {
     if (window.parent === window) return;
@@ -64,5 +64,6 @@ const deployUrl = process.env.DEPLOY_PRIME_URL ?? productionUrl;
     });
   })();
 </script>
+
   </body>
 </html>
