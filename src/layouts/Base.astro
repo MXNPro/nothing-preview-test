@@ -39,5 +39,30 @@ const deployUrl = process.env.DEPLOY_PRIME_URL ?? productionUrl;
       </p>
       <p>Construit le {new Date().toISOString()}</p>
     </footer>
+<script>
+  // NothingCMS : dit à la page d'édition quelle page est affichée. Inactif pour vos visiteurs.
+  (() => {
+    if (window.parent === window) return;
+    const editor = "https://preview.rocketapi.ovh";
+    const post = (message) => window.parent.postMessage({ source: 'nothingcms', ...message }, editor);
+    const page = () => post({ type: 'page', path: location.pathname + location.search, title: document.title });
+    page();
+    addEventListener('pageshow', page);
+    let timer;
+    document.addEventListener('selectionchange', () => {
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        const selection = document.getSelection();
+        const text = String(selection ?? '').slice(0, 2000);
+        const box = text && selection.rangeCount ? selection.getRangeAt(0).getBoundingClientRect() : null;
+        post({ type: 'selection', text, rect: box && { x: box.x, y: box.y, width: box.width, height: box.height } });
+      }, 150);
+    });
+    addEventListener('message', (event) => {
+      if (event.origin !== editor || event.data?.source !== 'nothingcms') return;
+      if (event.data.type === 'reload') location.reload();
+    });
+  })();
+</script>
   </body>
 </html>
